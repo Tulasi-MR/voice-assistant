@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* 🌈 Background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1, #f6d365);
+    animation: moveBg 12s infinite linear;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-30%, -30%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Glass UI */
+.container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 40px rgba(0,0,0,0.3);
+}
+
+/* 🤖 Robot */
+.circle {
+    width: 140px;
+    height: 140px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff758c, #ff7eb3);
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Eyes */
+.circle::before,
+.circle::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 40%;
+}
+.circle::before { left: 35%; }
+.circle::after { right: 35%; }
+
+/* Mouth */
+.circle span {
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    width: 40px;
+    height: 10px;
+    background: white;
+    border-radius: 20px;
+    transform: translateX(-50%);
+}
+
+/* 🎤 Listening */
+.circle.active {
+    animation: pulse 1s infinite;
+    background: radial-gradient(circle, #42e695, #3bb2b8);
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* 👋 Idle */
+.circle.idle {
+    animation: float 3s infinite ease-in-out;
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Hidden + show */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+}
+.show {
+    animation: fadeInUp 1s ease forwards;
+}
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 🖼️ Icon */
+.icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 40px;
+    opacity: 0;
+    transition: 0.3s;
+}
+.icon.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* Glow */
+.circle.action {
+    box-shadow: 0 0 50px #fff, 0 0 100px #ff7eb3;
+}
+
+/* Button */
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff7eb3, #ff758c);
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Text */
+#output {
+    margin-top: 20px;
+}
